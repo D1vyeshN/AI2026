@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI2026
 
-## Getting Started
+Performance-first Next.js application with modern tooling.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** with App Router
+- **TypeScript** for type safety
+- **Tailwind CSS 4** for styling
+- **shadcn/ui** components
+- **ESLint + Prettier** for code quality
+- **Environment validation** with Zod
+- **Performance optimizations** built-in
+
+## 📁 Project Structure
+
+```
+src/
+├── app/                 # Next.js App Router
+├── components/
+│   ├── ui/             # shadcn/ui components
+│   └── features/       # Feature-specific components
+├── hooks/              # Custom React hooks
+├── lib/                # Utility libraries
+├── types/              # TypeScript type definitions
+├── constants/          # Application constants
+└── utils/              # Utility functions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Prerequisites
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js 20+
+- npm or yarn
 
-## Learn More
+### Getting Started
 
-To learn more about Next.js, take a look at the following resources:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Copy environment variables:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Start development server:
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+4. Open [http://localhost:3000](http://localhost:3000)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Available Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run lint:fix` - Fix ESLint issues
+- `npm run format` - Format code with Prettier
+- `npm run format:check` - Check code formatting
+- `npm run type-check` - Run TypeScript type checking
+
+## 🎯 Performance Rules
+
+- **Server Components by default** - Only use client components when necessary
+- **Minimal client-side JavaScript** - Keep initial bundle size small
+- **No axios** - Use native fetch API
+- **No large libraries** - Prefer smaller, focused packages
+- **Optimized images** - Automatic WebP/AVIF conversion
+- **Code splitting** - Intelligent bundle splitting
+- **Performance monitoring** - Built-in performance utilities
+
+## 🔧 Configuration
+
+### Environment Variables
+
+Edit `.env.local` to configure your environment:
+
+```env
+NODE_ENV=development
+PORT=3000
+```
+
+### Adding New Environment Variables
+
+1. Add to `.env.example`
+2. Update `src/lib/env.ts` with Zod schema
+3. Use `envConfig.VARIABLE_NAME` in your code
+
+## 📦 Adding Components
+
+### shadcn/ui Components
+
+```bash
+npx shadcn@latest add button
+```
+
+### Feature Components
+
+Create in `src/components/features/` with this structure:
+
+```tsx
+'use client' // Only if needed
+
+import { Button } from '@/components/ui/button'
+
+export function MyFeature() {
+  return <Button>Click me</Button>
+}
+```
+
+## 🚀 Performance Tips
+
+1. **Use Server Components** by default
+2. **Lazy load** heavy components with `React.lazy()`
+3. **Optimize images** with Next.js Image component
+4. **Use performance utilities** from `src/utils/performance.ts`
+5. **Monitor bundle size** with webpack bundle analyzer
+
+## 📝 License
+
+MIT License - see LICENSE file for details.
