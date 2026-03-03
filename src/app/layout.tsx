@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { cn } from '@/lib/utils'
+import { Toaster } from '@/components/ui/sonner'
+import { AuthProvider } from '@/hooks/useAuth'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -29,9 +31,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn(inter.variable, 'font-sans')} suppressHydrationWarning>
       <body className="min-h-screen bg-background text-foreground antialiased">
-        <div className="relative flex min-h-screen flex-col">
-          <main className="flex-1">{children}</main>
-        </div>
+        <AuthProvider>
+          <div className="relative flex min-h-screen flex-col">
+            <main className="flex-1">{children}</main>
+          </div>
+          <Toaster />
+        </AuthProvider>
       </body>
     </html>
   )

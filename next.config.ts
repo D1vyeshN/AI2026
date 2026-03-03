@@ -2,30 +2,20 @@ import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
-  
-  // Performance optimizations
-  compress: true,
   poweredByHeader: false,
-  
-  // Image optimization
+  compress: true,
   images: {
     formats: ['image/webp', 'image/avif'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    dangerouslyAllowSVG: true,
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
-  
-  // Experimental features for performance
   experimental: {
-    optimizeCss: true,
+    optimizeCss: false, // Disable CSS optimization to avoid critters issues
     optimizePackageImports: ['lucide-react', '@radix-ui/react-icons'],
   },
-  
-  // Turbopack configuration
   turbopack: {
-    // Empty config to avoid conflicts
+    // Empty config to silence the warning
   },
-  
-  // Bundle analyzer for production only (webpack only)
   webpack: (config, { dev, isServer }) => {
     // Only apply webpack optimizations in production
     if (!dev && !isServer) {
